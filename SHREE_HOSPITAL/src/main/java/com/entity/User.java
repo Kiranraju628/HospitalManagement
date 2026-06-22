@@ -1,14 +1,27 @@
 package com.entity;
 
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Column;
+
+@Entity
+@Table(name = "user_dtls")
 public class User {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
+
+	@Column(name = "full_name")
 	private String fullName;
+
 	private String email;
 	private String password;
 
 	public User() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	public User(String fullName, String email, String password) {
@@ -49,5 +62,4 @@ public class User {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-
 }

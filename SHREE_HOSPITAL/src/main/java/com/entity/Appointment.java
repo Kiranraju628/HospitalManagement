@@ -1,22 +1,46 @@
 package com.entity;
 
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Column;
+
+@Entity
+@Table(name = "appointment")
 public class Appointment {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
+
+	@Column(name = "user_id")
 	private int userId;
+
+	@Column(name = "fullname")
 	private String fullName;
+
 	private String gender;
 	private String age;
+
+	@Column(name = "appoint_date")
 	private String appoinDate;
+
 	private String email;
+
+	@Column(name = "phno")
 	private String phNo;
+
 	private String diseases;
+
+	@Column(name = "doctor_id")
 	private int doctorId;
+
 	private String address;
 	private String status;
 
 	public Appointment() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	public Appointment(int userId, String fullName, String gender, String age, String appoinDate, String email,
@@ -130,5 +154,4 @@ public class Appointment {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-
 }
